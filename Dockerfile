@@ -3,13 +3,10 @@ WORKDIR /src
 COPY App.java .
 RUN javac -d out App.java
 
-FROM ubuntu:20.04
+# 2022 жылғы патчталмаған ескі Ubuntu 22.04 образы (ішінде HIGH/CRITICAL CVE көп)
+FROM ubuntu:jammy-20220428
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y \
-    openjdk-8-jre-headless \
-    curl \
-    wget \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y openjdk-8-jre-headless && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ARG APP_VERSION=v1
 ARG FAIL_PERCENT=0
