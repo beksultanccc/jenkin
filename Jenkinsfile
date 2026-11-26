@@ -1,4 +1,3 @@
-kinsfile
 pipeline {
     agent any
     environment {
