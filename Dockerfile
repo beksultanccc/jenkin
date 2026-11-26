@@ -3,7 +3,13 @@ WORKDIR /src
 COPY App.java .
 RUN javac -d out App.java
 
-FROM eclipse-temurin:8-jre-focal
+FROM ubuntu:20.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+    openjdk-8-jre-headless \
+    curl \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ARG APP_VERSION=v1
 ARG FAIL_PERCENT=0
