@@ -3,7 +3,7 @@ WORKDIR /src
 COPY App.java .
 RUN javac -d out App.java
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:8-jre-focal
 WORKDIR /app
 ARG APP_VERSION=v1
 ARG FAIL_PERCENT=0
