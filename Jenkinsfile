@@ -8,7 +8,7 @@ pipeline {
             steps { sh 'docker build -t $IMAGE .' }
         }
         stage('Security Scan') {
-            steps { sh 'trivy image --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed $IMAGE' }
+            steps { sh 'trivy image --exit-code 1 --severity CRITICAL,HIGH $IMAGE' }
         }
         stage('Push') {
             steps {
